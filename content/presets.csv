@@ -1,0 +1,61 @@
+group,name,pulse,back,hands,colour,feel,swing,busy,force
+Keep it moving,Egg eighths,shaker.egg/pulse.eighths,,,,straight,50,20,50
+Keep it moving,Soft egg sixteenths,shaker.egg/pulse.sixteenths,,,,straight,54,50,35
+Keep it moving,Tube shaker leaning on two and four,shaker.tube/pulse.backbeat16,,,,laidback,54,50,55
+Keep it moving,Cabasa off-beats,shaker.cabasa/pulse.offbeat16,,,,straight,50,50,50
+Keep it moving,Maraca eighths with pickup,shaker.maraca/pulse.pickup,,,,straight,50,45,50
+Keep it moving,Caxixi gallop,shaker.caxixi/pulse.gallop,,,,straight,52,50,50
+Keep it moving,Room before the one,shaker.egg/pulse.breath,,,,laidback,50,20,45
+Keep it moving,Half-moon quarters,tamb.half/pulse.quarters,,,,straight,50,20,50
+Keep it moving,Agogo answer,shaker.egg/pulse.eighths,,,agogo.pair/colour.agogo,straight,50,25,50
+Lift the chorus,Tambourine on two and four,,tamb.bright/back.twofour,,,straight,50,20,70
+Lift the chorus,Chorus tambourine in eighths,,tamb.bright/back.soul8,,,straight,50,50,70
+Lift the chorus,Chorus tambourine in sixteenths,,tamb.brass/back.soul16,,,straight,54,80,70
+Lift the chorus,Egg and backbeat tambourine,shaker.egg/pulse.eighths,tamb.bright/back.twofour,,,straight,50,25,60
+Lift the chorus,Full pop chorus,shaker.tube/pulse.sixteenths,tamb.bright/back.twofour,conga.pair/hands.lift,,straight,52,40,75
+Lift the chorus,Claps and egg,shaker.egg/pulse.sixteenths,clap.group/back.twofour,,,straight,52,45,65
+Lift the chorus,Four to the bar,shaker.tube/pulse.offbeats,tamb.brass/back.allfour,,,push,50,25,75
+Lift the chorus,Claps with an answer,shaker.tube/pulse.eighths,clap.small/back.pickup,,,straight,50,40,65
+Lift the chorus,Headed tambourine push,shaker.egg/pulse.eighths,tamb.headed/back.push,,,straight,50,40,70
+Warm the verse,Two open congas,,,conga.pair/hands.fourand,,laidback,50,20,45
+Warm the verse,Verse congas and egg,shaker.egg/pulse.eighths,,conga.pair/hands.tumbao,,laidback,52,45,45
+Warm the verse,Low conga anchor,,,conga.pair/hands.lowanchor,,laidback,50,30,45
+Warm the verse,Bongo bed,shaker.maraca/pulse.eighths,,bongo.pair/hands.martillo,,straight,52,45,40
+Warm the verse,Snaps and cabasa,shaker.cabasa/pulse.quarters,snap.finger/back.twofour,,,laidback,50,20,45
+Warm the verse,Congas answering the kick,shaker.egg/pulse.eighths,,conga.pair/hands.answer,,straight,52,25,50
+Warm the verse,Half-time verse,shaker.tube/pulse.eighths,tamb.dry/back.three,,,laidback,54,25,50
+Warm the verse,Rim and shekere,shaker.shekere/pulse.quarters,,timbale.pair/hands.rimfour,,laidback,50,20,45
+Warm the verse,Bongo pickup,shaker.egg/pulse.offbeats,,bongo.pair/hands.bongopickup,,laidback,50,25,40
+Warm the verse,Wood blocks into four,shaker.cabasa/pulse.quarters,,,block.pair/colour.blockpickup,straight,50,20,45
+Sixties and seventies soul,Soul tambourine,,tamb.dry/back.soul8,,,laidback,52,50,65
+Sixties and seventies soul,Soul stomp,tamb.dry/pulse.quarters,clap.group/back.twofour,,,push,50,25,75
+Sixties and seventies soul,Fast soul,,tamb.bright/back.allfour,conga.pair/hands.fourand,,push,50,25,70
+Sixties and seventies soul,Congas and cabasa,shaker.cabasa/pulse.offbeat16,,conga.pair/hands.tumbao,,laidback,54,40,55
+Sixties and seventies soul,Bongo sixteenths,,tamb.dry/back.four,bongo.pair/hands.bongo16,,laidback,54,80,50
+Sixties and seventies soul,Soul ballad,shaker.egg/pulse.offbeats,tamb.dry/back.twobar,conga.pair/hands.tresillo,,laidback,54,25,40
+Disco and dance,Disco congas,shaker.tube/pulse.offbeats,tamb.bright/back.twofour,conga.pair/hands.tumbao16,,straight,52,40,65
+Disco and dance,Off-beat bell,tamb.brass/pulse.sixteenths,,,bell.small/colour.belloff,straight,50,45,65
+Disco and dance,Machine shaker and clap,shaker.machine/pulse.offbeat16,clap.machine/back.twofour,,,straight,54,50,65
+Disco and dance,Machine congas,shaker.machine/pulse.eighths,,conga.machine/hands.lift,,straight,54,25,60
+Disco and dance,Machine clave,,clap.machine/back.twofour,,claves.machine/colour.tresillo16,straight,50,25,60
+Disco and dance,Dance lift,shaker.tube/pulse.offbeats,tamb.bright/back.allfour,timbale.pair/hands.lowhigh,,push,50,25,75
+Disco and dance,Timbale shells,,tamb.bright/back.twofour,timbale.pair/hands.shell8,,straight,50,45,60
+Disco and dance,Machine bell on the one,shaker.machine/pulse.sixteenths,,,bell.machine/colour.bellone,straight,50,45,60
+Acoustic,Cajon pop,shaker.egg/pulse.eighths,,cajon.box/hands.cajonpop,,laidback,52,40,55
+Acoustic,Cajon only,,,cajon.box/hands.cajonfloor,,laidback,50,30,50
+Acoustic,Cajon and half-moon,,tamb.half/back.four,cajon.box/hands.cajonfloor,,laidback,50,45,50
+Acoustic,Egg and snaps,shaker.egg/pulse.eighths,snap.finger/back.twofour,,,laidback,52,20,40
+Acoustic,Acoustic shuffle,shaker.egg/pulse.shuffle,snap.finger/back.twofour,,,laidback,50,25,45
+Acoustic,Clip-clop blocks,,tamb.half/back.four,,block.pair/colour.clipclop,straight,52,25,45
+Latin touch,Light two-conga tumbao,shaker.maraca/pulse.eighths,,conga.pair/hands.tumbao2,,straight,50,45,50
+Latin touch,Son clave pop,shaker.maraca/pulse.eighths,,,claves.wood/colour.sonclave,straight,50,20,50
+Latin touch,Clave in sixteenths,shaker.maraca/pulse.sixteenths,,,claves.wood/colour.sonclave16,push,50,45,65
+Latin touch,Bossa clave and caxixi,shaker.caxixi/pulse.offbeat16,,,claves.wood/colour.bossaclave,laidback,50,45,40
+Latin touch,Cha-cha pop,,,conga.pair/hands.tumbao,guiro.gourd/colour.guirochacha,straight,50,45,50
+Latin touch,Bongo and bell,,,bongo.pair/hands.martillo,bell.large/colour.bellquarters,straight,50,45,55
+Latin touch,Slow tresillo claves,shaker.egg/pulse.eighths,,,claves.wood/colour.tresillo,straight,50,20,45
+Latin touch,Guiro on two and four,shaker.maraca/pulse.eighths,,,guiro.gourd/colour.guirotwofour,straight,50,20,50
+Six-eight and shuffle,Six-eight ballad,shaker.egg/pulse.sixeight,tamb.brass/back.sixeight,,,laidback,50,25,45
+Six-eight and shuffle,Six-eight congas,shaker.egg/pulse.sixeight,,conga.pair/hands.sixeight,,laidback,50,30,45
+Six-eight and shuffle,Shuffle tambourine,tamb.dry/pulse.shuffle,clap.small/back.twofour,,,straight,50,25,65
+Six-eight and shuffle,Six-eight bell,shaker.shekere/pulse.sixeight,,,bell.large/colour.bellsixeight,straight,50,25,55
