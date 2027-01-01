@@ -24,7 +24,9 @@ pluginval=$!
 
 failed=0
 report() {
-  if wait "$2"; then echo "PASSED  $1"; else echo "FAILED  $1"; cat "$3"; failed=1; fi
+  local verdict=PASSED
+  wait "$2" || { verdict=FAILED; failed=1; }
+  echo "======== $1" && cat "$3" && echo "$verdict  $1"
 }
 report "auval -v aumu Prkk Perk" $auval build/auval.log
 report "stereo and multi-output" $check build/au-check.log

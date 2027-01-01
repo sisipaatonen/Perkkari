@@ -64,7 +64,7 @@ void setStereo(AudioUnit unit, UInt32 output)
     AudioStreamBasicDescription format {};
     format.mSampleRate = 48000.0;
     format.mFormatID = kAudioFormatLinearPCM;
-    format.mFormatFlags = kAudioFormatFlagsNativeFloatPacked | kAudioFormatFlagIsNonInterleaved;
+    format.mFormatFlags = AudioFormatFlags { kAudioFormatFlagsNativeFloatPacked } | AudioFormatFlags { kAudioFormatFlagIsNonInterleaved };
     format.mBytesPerPacket = format.mBytesPerFrame = 4;
     format.mFramesPerPacket = 1;
     format.mChannelsPerFrame = 2;
