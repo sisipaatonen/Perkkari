@@ -25,10 +25,16 @@ specification. Read it before you start any phase.
 - Read parameters from content/. Do not hard-code patterns, presets or recipes.
 
 ## Commands to create in Phase 0 and keep working
-- make build      build AU, VST3 and Standalone, and install the AU
+- make build      build the AU and install it
 - make test       unit tests and the library checker
 - make validate   auval and pluginval
 - make listen     render sounds and build the listening page
+
+## Working without a Mac
+On Linux, make build and make test cover the shared code and the unit tests. The
+Audio Unit itself is built, validated and packed into an installer by
+.github/workflows/build.yml on a GitHub Mac. The repository is private, so Mac
+minutes are limited: get the Linux tests green before you push.
 
 ## Interface text
 Use sentence case and plain words. Name things by what the user gets.

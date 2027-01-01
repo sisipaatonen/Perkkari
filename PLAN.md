@@ -8,7 +8,7 @@ Perkkari is a percussion player for Logic Pro that follows the song, plays simpl
 
 | Decision | Choice | Reason |
 | --- | --- | --- |
-| Format | AUv2 instrument first, with VST3 and standalone builds from the same code | AUv2 is the direct route into Logic, and JUCE builds the other two at little extra cost |
+| Format | AUv2 instrument for Apple silicon Macs, and nothing else for now | AUv2 is the direct route into Logic. JUCE can add VST3 and standalone builds later. |
 | Sound | Modal resonators for drums, wood and metal, and a particle model for shakers and tambourines | Both methods are documented, light on CPU and need no recordings |
 | Musical idea | Four players with one job each: Pulse, Backbeat, Hands and Colour | Parts that own separate jobs do not pile up on the same beats |
 | Simplicity | Every hit in the library carries a tier from 1 to 3, and the default shows tier 1 | Busy becomes a choice the user makes, and the simple version is always a complete part |
@@ -64,7 +64,7 @@ A user gets a finished part in three moves: choose what the song needs, press pl
 
 ![Main window](docs/ui-mockup.png)
 
-Dashed outlines show the quiet hits that appear when the user drags the pad to the right. The drawing uses this document’s blue; the plugin uses the colours under “Look”.
+Dashed outlines show the quiet hits that appear when the user drags the pad to the right. `docs/ui-mockup.html` is the source of the drawing, and `docs/draw.sh` draws it again after a change.
 
 ### What each area does
 
@@ -79,12 +79,13 @@ Dashed outlines show the quiet hits that appear when the user drags the pad to t
 | Knobs | Groove, Dynamics and Humanize, explained under “Groove, dynamics and humanize”. |
 | Fill | Off, or every 4, 8 or 16 bars. |
 | Mix | Swaps the step view for level, pan, mute, solo, tune, ring, brightness and nudge per lane. |
+| Listen | Plays the part at the host tempo while the song is stopped. |
 | Drag MIDI | Drags the current scene to a Logic track. A small menu selects one lane or all lanes. |
 
 ### Interaction rules
 
 1. Opening the plugin loads “Egg and backbeat tambourine”, so pressing play makes music straight away.
-2. A preview button in the bottom bar plays the part at the host tempo while the song is stopped.
+2. Listen, in the bottom row, plays the part at the host tempo while the song is stopped.
 3. Every control shows its value while it moves, resets on double-click and accepts typed numbers.
 4. Undo covers every change, including New take.
 5. Lanes never change each other silently. When the two-sixteenth-lanes rule thins a lane, its removed steps stay visible with dashed outlines and a short line explains why.
@@ -92,18 +93,24 @@ Dashed outlines show the quiet hits that appear when the user drags the pad to t
 
 ### Look
 
-Follow Apple’s desktop conventions for controls. The window opens at 980 × 680 and scales from 75% to 200%. It follows the system’s light or dark setting.
+Perkkari belongs to the same family as VOICER and Raiseri and shares their hardware look: a grey metal body, square keys that travel when pressed, a dark display and round white knobs. The window opens at 980 × 680 and scales from 75% to 200%. Like the other two, it has one look and does not follow the system’s light or dark setting.
 
-| Token | Dark | Light |
+| Token | Colour | Used for |
 | --- | --- | --- |
-| Background | #17191B | #F1F3F4 |
-| Panel | #202326 | #FBFCFC |
-| Text | #ECEEEF | #1B1E20 |
-| Quiet text | #A3A9AE | #5A6166 |
-| Accent, the only one | #E0673F | #B5451F |
-| Text on accent | #17191B | #FBFCFC |
+| Body | #D3D7D9 | Window background |
+| Body line | #B4BABD | Edges, and darkened for the side of a key |
+| Key | #F1F3F3 | Keys and knobs |
+| Ink | #1B1F21 | Text on the body and keys, and the key of the current scene |
+| Soft ink | #4A5154 | Names of knobs and settings |
+| Screen | #15191B | The lanes and the pad |
+| Screen low | #2C3336 | Empty steps and lines on the display |
+| Glow | #E9EDED | Hits, and main text on the display |
+| Soft glow | #98A2A6 | Dashed hits, the ruler, and brightened for quiet text on the display |
+| Accent, the only one | #E4632F | New take and the playhead |
 
-I checked every text and accent pair above, and the lowest contrast ratio is 4.65 to 1, which passes WCAG AA. Use Schibsted Grotesk for the interface and Geist Mono for numbers; both come from Google Fonts. Use one corner radius of 8 px, sentence case and plain words. Leave out photographs of drums, wood textures and glowing knobs. The only moving parts are the playhead, the hit flash on a step and the lane meters, and the flash respects Reduce Motion.
+I checked every text pair, and the lowest contrast ratio is 4.84 to 1, which passes WCAG AA. Use Geist for words and Geist Mono for values and the headline on the display; both ship inside the plugin. Icons come from Phosphor. Use one corner radius of 9 px, sentence case and plain words. Leave out photographs of drums, wood textures and glowing knobs. The only moving parts are the playhead, the hit flash on a step and the lane meters, and the flash respects Reduce Motion.
+
+The colours, fonts and drawing code in `src/ui/Look` started as a copy of Raiseri’s `src/Look`. Take keys, knobs and display buttons from there too, so that the three plugins stay alike.
 
 ## Groove engine
 
@@ -526,8 +533,8 @@ The groove engine and the sound models are plain C++20 libraries that know nothi
 | Part | Choice |
 | --- | --- |
 | Framework | JUCE 9.0.7, pinned as a git submodule. It was the newest release tag on 1 January 2027. |
-| Build | CMake 3.22 or later, Xcode, universal binary for Apple silicon and Intel |
-| Formats | AU, VST3, Standalone |
+| Build | CMake 3.22 or later, Xcode, Apple silicon only |
+| Formats | AU |
 | Minimum system | macOS 13 |
 | Interface | Native JUCE components. A web view adds weight without helping a window this simple. |
 | Tests | Catch2 for C++, Python with NumPy for measurements |
@@ -639,8 +646,8 @@ The work runs in nine phases, and four of them stop for your ears. The order put
 
 ### Phase 5: the full window
 
-- **Build:** the interface from the UX section, with preset browser, step editing, undo, mix view and both colour modes.
-- **Done when:** the window is readable at 75%, every control works by keyboard, VoiceOver reads every label, and contrast passes WCAG AA. Claude Code sends screenshots in both modes.
+- **Build:** the interface from the UX section, with preset browser, step editing, undo and mix view.
+- **Done when:** the window is readable at 75%, every control works by keyboard, VoiceOver reads every label, and contrast passes WCAG AA. Claude Code sends screenshots.
 
 ### Phase 6: working with songs
 
@@ -734,7 +741,7 @@ specification. Read it before you start any phase.
 - Read parameters from content/. Do not hard-code patterns, presets or recipes.
 
 ## Commands to create in Phase 0 and keep working
-- make build      build AU, VST3 and Standalone, and install the AU
+- make build      build the AU and install it
 - make test       unit tests and the library checker
 - make validate   auval and pluginval
 - make listen     render sounds and build the listening page

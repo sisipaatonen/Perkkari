@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- The drawing of the main window. Open it in a browser, or run docs/draw.sh to update ui-mockup.png. -->
+<html lang="en"><head><meta charset="utf-8"><title>Perkkari window</title>
+<style>
+@font-face { font-family: Geist; font-weight: 500; src: url(../resources/fonts/Geist-Medium.ttf); }
+@font-face { font-family: Geist; font-weight: 700; src: url(../resources/fonts/Geist-Bold.ttf); }
+@font-face { font-family: "Geist Mono"; font-weight: 500; src: url(../resources/fonts/GeistMono-Medium.ttf); }
+@font-face { font-family: "Geist Mono"; font-weight: 600; src: url(../resources/fonts/GeistMono-SemiBold.ttf); }
+/* The colours of src/ui/Look.h */
+:root { --body: #d3d7d9; --line: #b4babd; --side: #989d9f; --key: #f1f3f3; --ink: #1b1f21; --ink-soft: #4a5154;
+  --screen: #15191b; --low: #2c3336; --button: #414749; --glow: #e9eded; --glow-soft: #98a2a6; --glow-text: #adb5b8;
+  --accent: #e4632f; --accent-side: #943f1d; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 980px; height: 680px; position: relative; background: var(--body); color: var(--ink); font: 500 13px Geist;
+  box-shadow: inset 0 1px rgb(255 255 255 / .45), inset 0 -1px var(--line); }
+body > * , .at { position: absolute; }
+svg.icon { fill: currentColor; flex: none; }
+.mono { font-family: "Geist Mono"; font-weight: 600; }
+.soft { color: var(--ink-soft); font-size: 12.5px; }
+.screen { background: var(--screen); border-radius: 9px; box-shadow: 0 1px rgb(255 255 255 / .5); color: var(--glow); }
+.key { background: var(--key); border-radius: 9px; box-shadow: 0 4px var(--side); display: flex; align-items: center; font-weight: 700; }
+.key.small { box-shadow: 0 3px var(--side); }
+.key.on { background: var(--ink); color: var(--glow); box-shadow: 0 1px #0b0d0e; transform: translateY(2px); }
+.key.main { background: var(--accent); box-shadow: 0 4px var(--accent-side); }
+.button { background: var(--button); border-radius: 9px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--glow); }
+.off { opacity: .4; }
+</style></head><body>
+<svg width="0" height="0"><symbol id="dice-five" viewBox="0 0 256 256"><path d="M192,32H64A32,32,0,0,0,32,64V192a32,32,0,0,0,32,32H192a32,32,0,0,0,32-32V64A32,32,0,0,0,192,32ZM92,176a12,12,0,1,1,12-12A12,12,0,0,1,92,176Zm0-72a12,12,0,1,1,12-12A12,12,0,0,1,92,104Zm36,36a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm36,36a12,12,0,1,1,12-12A12,12,0,0,1,164,176Zm0-72a12,12,0,1,1,12-12A12,12,0,0,1,164,104Z"/></symbol>
+<symbol id="faders" viewBox="0 0 256 256"><path d="M136,120v96a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm64,72a8,8,0,0,0-8,8v16a8,8,0,0,0,16,0V200A8,8,0,0,0,200,192Zm24-48H208V40a8,8,0,0,0-16,0V144H176a8,8,0,0,0-8,8v16a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,224,144ZM56,160a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V168A8,8,0,0,0,56,160Zm24-48H64V40a8,8,0,0,0-16,0v72H32a8,8,0,0,0-8,8v16a8,8,0,0,0,8,8H80a8,8,0,0,0,8-8V120A8,8,0,0,0,80,112Zm72-48H136V40a8,8,0,0,0-16,0V64H104a8,8,0,0,0-8,8V88a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V72A8,8,0,0,0,152,64Z"/></symbol>
+<symbol id="caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,48,88H208a8,8,0,0,1,5.66,13.66Z"/></symbol>
+<symbol id="play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol>
+<symbol id="dots-six-vertical" viewBox="0 0 256 256"><path d="M108,60A16,16,0,1,1,92,44,16,16,0,0,1,108,60Zm56,16a16,16,0,1,0-16-16A16,16,0,0,0,164,76ZM92,112a16,16,0,1,0,16,16A16,16,0,0,0,92,112Zm72,0a16,16,0,1,0,16,16A16,16,0,0,0,164,112ZM92,180a16,16,0,1,0,16,16A16,16,0,0,0,92,180Zm72,0a16,16,0,1,0,16,16A16,16,0,0,0,164,180Z"/></symbol>
+<symbol id="arrow-clockwise" viewBox="0 0 256 256"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1-5.66-13.66l17-17-10.55-9.65-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,1,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60l10.93,10L226.34,50.3A8,8,0,0,1,240,56Z"/></symbol>
+<symbol id="arrow-counter-clockwise" viewBox="0 0 256 256"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L60.63,81.29l17,17A8,8,0,0,1,72,112H24a8,8,0,0,1-8-8V56A8,8,0,0,1,29.66,50.3L49.31,70,60.25,60A96,96,0,0,1,224,128Z"/></symbol>
+<symbol id="plus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol></svg>
+<script>
+const icon = (name, size) => `<svg class="icon" width="${size}" height="${size}"><use href="#${name}"/></svg>`;
+const put = (x, y, w, h, kind, inner = "", style = "", parent = document.body) => {
+  const e = document.createElement("div");
+  e.className = "at " + kind;
+  e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${style}`;
+  e.innerHTML = inner;
+  return parent.appendChild(e);
+};
+
+put(20, 13, 200, 26, "", "PERKKARI", "font:700 21px/26px Geist");
+put(860, 13, 100, 26, "soft", "1.0.0", "text-align:right;line-height:26px");
+
+// Scenes
+["Verse", "Pre", "Chorus", "Bridge", "Break", "Outro"].forEach((name, i) =>
+  put(20 + i * 158, 50, 150, 36, "key small" + (name === "Chorus" ? " on" : ""), name, "justify-content:center;font-size:14px"));
+
+// Lanes
+const display = put(20, 100, 632, 472, "screen");
+const left = 196, step = 26, first = 42, lane = 90;
+for (let i = 0; i < 16; ++i) {
+  const beat = i % 4 === 0;
+  put(left + i * step, beat ? 14 : 15, 1, beat ? 12 : 5, "", "", `background:var(--glow-soft);opacity:${beat ? .9 : .55}`, display);
+  if (beat) put(left + i * step + 6, 12, 20, 16, "mono", i / 4 + 1, "font-weight:500;font-size:12px;line-height:16px;color:var(--glow-soft)", display);
+}
+const lanes = [
+  ["Pulse", "Egg shaker", "Off-beats", "3.8.3.7.3.8.3.7.", "2.1.2.1.2.1.2.1."],
+  ["Backbeat", "Dry vintage tambourine", "Two-bar backbeat", "....8.......8...", "....1.......1..."],
+  ["Hands", "Congas", "Tresillo", "8..2..7..2..7.2.", "1..3..1..3..1.3."],
+  ["Colour"]];
+lanes.forEach(([name, instrument, pattern, levels, tiers], row) => {
+  const y = first + row * lane, on = !!instrument;
+  if (row) put(18, y, 596, 1, "", "", "background:var(--low)", display);
+  put(18, y + 15, 14, 14, "", "", `border-radius:50%;${on ? "background:var(--glow)" : "border:2px solid var(--glow-soft)"}`, display);
+  put(42, y + 12, 140, 20, "", name, `font-weight:700;font-size:15px;line-height:20px;${on ? "" : "color:var(--glow-text)"}`, display);
+  if (on) [instrument, pattern].forEach((text, i) =>
+    put(42, y + 34 + i * 22, 156, 22, "", `${text} ${icon("caret-down", 9)}`, "display:flex;align-items:center;gap:5px;white-space:nowrap;color:var(--glow-text);font-size:12.5px", display));
+  else put(42, y + 42, 148, 32, "button", `${icon("plus", 13)} Wood or metal`, "", display);
+  for (let i = 0; i < 16; ++i) {
+    const x = left + i * step, floor = y + 76, level = on && levels[i] !== "." ? +levels[i] : 0;
+    const height = Math.round(level / 9 * 62);
+    if (!level) put(x, floor - 2, 16, 2, "", "", `background:${on ? "#4a5256" : "var(--low)"}`, display);
+    else if (tiers[i] === "1") put(x, floor - height, 16, height, "", "", "background:var(--glow);border-radius:2px", display);
+    else put(x, floor - height, 16, height, "", "", "border:1px dashed var(--glow-soft);border-radius:2px", display);
+  }
+});
+put(left + 6.35 * step, 13, 2, first + 4 * lane - 21, "", "", "background:var(--accent)", display);
+put(18, 419, 400, 20, "mono", "Chorus plays 3 parts", "font-size:16px;line-height:20px", display);
+put(18, 440, 400, 18, "", "Drag the pad to the right to add the dashed hits.", "color:var(--glow-text);line-height:18px", display);
+put(456, 424, 36, 32, "button", icon("arrow-counter-clockwise", 15), "", display);
+put(500, 424, 36, 32, "button off", icon("arrow-clockwise", 15), "", display);
+put(544, 424, 70, 32, "button", icon("faders", 15) + "Mix", "", display);
+
+// Pad
+const pad = put(664, 100, 296, 248, "screen");
+const field = { x: 14, y: 14, w: 268, h: 190 };
+put(field.x, field.y, field.w, field.h, "", "", "background:#1f2528;border-radius:5px", pad);
+["Simple", "Fuller", "Busy"].forEach((name, i) => {
+  const x = field.x + i * field.w / 3;
+  if (i) put(x, field.y, 1, field.h, "", "", "background:#3a4246", pad);
+  put(x + 1, 214, 1, 12, "", "", "background:var(--glow-soft);opacity:.9", pad);
+  put(x + 8, 211, 80, 18, "", name, "line-height:18px;color:var(--glow-text)", pad);
+});
+put(field.x + 9, field.y + 6, 80, 18, "", "Hard", "line-height:18px;color:var(--glow-text)", pad);
+put(field.x + 9, field.y + field.h - 24, 80, 18, "", "Soft", "line-height:18px;color:var(--glow-text)", pad);
+put(field.x + .25 * field.w - 12, field.y + .6 * field.h - 12, 24, 24, "", "", "background:var(--glow);border-radius:50%", pad);
+
+// Knobs, drawn like Knob::paint in Raiseri
+[["Groove", 75, 75], ["Dynamics", 50, 50], ["Humanize", 35, 35]].forEach(([name, value, normal], i) => {
+  const box = put(664 + i * 99, 358, 98, 108, "");
+  const at = (v, r) => { const a = Math.PI * (1.25 + 1.5 * v / 100); return [49 + r * Math.sin(a), 37 + r * Math.cos(a) * -1]; };
+  const dots = [0, normal, 100].map(v => { const [x, y] = at(v, 34); return `<circle cx="${x}" cy="${y}" r="2" fill="${v === value ? "#1b1f21" : "#4a5154"}" opacity="${v === value ? 1 : .45}"/>`; });
+  const [x1, y1] = at(value, 11), [x2, y2] = at(value, 24);
+  box.innerHTML = `<svg width="98" height="74">${dots.join("")}<circle cx="49" cy="40.5" r="27" fill="#989d9f"/><circle cx="49" cy="37" r="27" fill="#f1f3f3"/>
+    <circle cx="49" cy="37" r="21" fill="none" stroke="#b4babd" stroke-opacity=".7"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#1b1f21" stroke-width="3.5"/></svg>
+    <div class="at soft" style="top:74px;width:98px;text-align:center;line-height:17px">${name}</div>
+    <div class="at mono" style="top:91px;width:98px;text-align:center;line-height:17px">${value} %</div>`;
+});
+
+// Settings
+[["Feel", "Laid back"], ["Swing", "54 %"], ["Fill", "8 bars"], ["Follow", "Song"]].forEach(([name, value], i) =>
+  put(664 + i % 2 * 152, 482 + Math.floor(i / 2) * 47, 144, 37, "key small",
+    `<span class="soft" style="font-weight:500;flex:1">${name}</span><span class="mono" style="font-size:12.5px">${value}</span>${name === "Swing" ? "" : icon("caret-down", 10)}`, "padding:0 11px;gap:6px"));
+
+// Keys
+const y = 586, h = 72;
+put(21, y, 290, h, "key main", icon("dice-five", 34) + "New take", "padding-left:22px;gap:13px;font-size:21px");
+put(321, y, 324, h, "key", `<span style="flex:1"><span style="display:block;font-size:21px;line-height:27px">Soul ballad</span>
+  <span style="display:block;font-weight:500;font-size:12px;line-height:16px">Preset</span></span>${icon("caret-down", 16)}`, "padding:0 14px");
+put(655, y, 130, h, "key", icon("play", 22) + "Listen", "padding-left:17px;gap:9px;font-size:16px");
+put(795, y, 164, h, "key", icon("dots-six-vertical", 22) + "Drag MIDI", "padding-left:17px;gap:9px;font-size:16px");
+</script></body></html>
