@@ -1,6 +1,6 @@
 name: Build Perkkari
 
-# This is a private repository, so every Mac minute counts. Changes to text do not start a build.
+# The repository is public, so Mac minutes are free. Changes to text do not start a build.
 on:
   push:
     paths-ignore: ["**.md", "docs/**"]

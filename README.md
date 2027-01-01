@@ -33,4 +33,5 @@ make pkg        # builds the installer into dist/
 
 On Linux, `make build` and `make test` cover the code that does not need a Mac.
 
-Built with [JUCE](https://github.com/juce-framework/JUCE). Licenses: [THIRD_PARTY.md](THIRD_PARTY.md).
+Built with [JUCE](https://github.com/juce-framework/JUCE). Perkkari is free software under the
+[GNU AGPLv3](LICENSE). Licences of the parts it uses: [THIRD_PARTY.md](THIRD_PARTY.md).

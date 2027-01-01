@@ -33,8 +33,9 @@ specification. Read it before you start any phase.
 ## Working without a Mac
 On Linux, make build and make test cover the shared code and the unit tests. The
 Audio Unit itself is built, validated and packed into an installer by
-.github/workflows/build.yml on a GitHub Mac. The repository is private, so Mac
-minutes are limited: get the Linux tests green before you push.
+.github/workflows/build.yml on a GitHub Mac. The repository is public, so Mac
+minutes are free. Get the Linux tests green before you push. Never commit
+reference recordings; /references/ is ignored by git.
 
 ## Interface text
 Use sentence case and plain words. Name things by what the user gets.
