@@ -1,0 +1,51 @@
+name: Build Perkkari
+
+# This is a private repository, so every Mac minute counts. Changes to text do not start a build.
+on:
+  push:
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: Build, test and validate
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: true }
+
+      - run: make build
+      - run: make test
+
+      - name: Check that it runs on other Macs
+        run: |
+          file="build/Perkkari_artefacts/Release/AU/Perkkari.component/Contents/MacOS/Perkkari"
+          test "$(lipo -archs "$file")" = "arm64"
+          test "$(vtool -show-build "$file" | awk '$1 == "minos" {print $2}')" = "13.0"
+          if otool -L "$file" | tail -n +2 | grep -vE "/System/|/usr/lib/"; then
+            echo "::error::The plugin needs a library that other Macs do not have"
+            exit 1
+          fi
+
+      - name: Build the installer and install like a user would
+        run: |
+          make pkg
+          sudo installer -pkg dist/Perkkari-*.pkg -target / -verboseR | tail -5
+          codesign --verify --strict --verbose /Library/Audio/Plug-Ins/Components/Perkkari.component
+          test ! -e "$HOME/Library/Audio/Plug-Ins/Components/Perkkari.component"
+
+      - run: make validate
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: reports, path: build/*.log, retention-days: 14, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: installer, path: dist/*.pkg, compression-level: 0, retention-days: 90 }

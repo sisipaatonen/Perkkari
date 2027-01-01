@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Perkkari @VERSION@</title>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
+    <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false"/>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <volume-check>
+        <allowed-os-versions><os-version min="13.0"/></allowed-os-versions>
+    </volume-check>
+    <choices-outline><line choice="perkkari"/></choices-outline>
+    <choice id="perkkari" title="Perkkari">
+        <pkg-ref id="com.perkkari.plugin"/>
+    </choice>
+    <pkg-ref id="com.perkkari.plugin" version="@VERSION@">perkkari.pkg</pkg-ref>
+</installer-gui-script>
