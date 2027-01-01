@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Perkkari listening page</title>
+<meta name="claude:search" content="A listening test for the synthesized percussion of Perkkari. You play short clips of congas, an egg shaker and a tambourine, rate each from 1 to 5, add notes, and copy the ratings as text. Grey hardware look with dark waveform screens and an orange accent.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Geist;font-weight:500;src:url(data:font/ttf;base64,{{GEIST}})}
+@font-face{font-family:Geist;font-weight:700;src:url(data:font/ttf;base64,{{GEIST_BOLD}})}
+:root{color-scheme:light dark;
+  --body:light-dark(#d3d7d9,#22282b);--line:light-dark(#b4babd,#3b4448);--key:light-dark(#f1f3f3,#343d41);
+  --ink:light-dark(#1b1f21,#e9eded);--soft:light-dark(#4a5154,#aab3b7);
+  --screen:light-dark(#15191b,#121618);--glow:#e9eded;--dim:#7d888d;--accent:#e4632f;--on:#1b1f21}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--body);color:var(--ink);font:500 16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+header,main{max-width:1120px;margin:auto;padding-inline:16px}
+header{padding-block:28px 8px}
+h1{font-size:clamp(32px,7vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:26px;line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+p{margin:0;max-width:62ch}
+header p+p{margin-top:8px;color:var(--soft)}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:24px}
+section>p{color:var(--soft)}
+.clips{display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.clip{background:var(--screen);color:var(--glow);border-radius:9px;padding:12px;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:9px;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.play{width:56px;height:56px;background:#f1f3f3;color:#1b1f21;display:grid;place-items:center}
+.play svg{width:24px;height:24px;fill:currentColor}
+.play .stop,.on .play .go{display:none}.on .play .stop{display:block}
+.on .play{background:var(--accent)}
+.name{font-weight:700;line-height:1.25}
+.wave{display:flex;align-items:center;gap:1px;height:30px;margin-top:4px}
+.wave i{flex:1;background:var(--dim);border-radius:1px}
+.wave .past{background:var(--accent)}
+fieldset{border:0;margin:0;padding:0}
+.clip fieldset{grid-column:1/-1;margin-top:12px}
+.clip legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.marks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.marks button{min-height:44px;background:#2c3336;color:var(--glow);font-variant-numeric:tabular-nums}
+.marks button[aria-pressed=true],.total .marks button[aria-pressed=true]{background:var(--accent);color:var(--on);font-weight:700}
+.total{margin-top:16px;display:grid;gap:16px}
+.total legend,label{font-weight:700;padding:0;margin-bottom:6px;display:block}
+.total .marks button{background:var(--key);color:var(--ink);min-height:52px}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:4px}
+textarea{width:100%;min-height:88px;font:inherit;font-size:16px;color:var(--ink);background:var(--key);border:1px solid var(--soft);border-radius:9px;padding:10px 12px;resize:vertical}
+#copy{background:var(--accent);color:var(--on);font-weight:700;min-height:56px;width:100%;margin-top:16px;white-space:nowrap}
+#said{min-height:24px;margin-top:10px}
+#text{margin-top:10px;min-height:200px}
+#trouble{background:var(--key);border-radius:9px;padding:12px;margin-top:16px}
+footer{height:40px}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:no-preference){button{transition:transform .15s cubic-bezier(.16,1,.3,1)}}
+@media(min-width:700px){
+  .clips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clip:first-child:nth-last-child(odd){grid-column:1/-1}
+  .total{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #copy{width:auto;padding-inline:32px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rate three sounds</h1>
+  <p>Play the clips, then give each instrument a rating from 1 to 5. Phase 1 ends when all three reach 4. Ratings for single clips are optional and show where to work.</p>
+  <p>Use headphones or good speakers, because a phone speaker leaves out the low notes of the congas. The sounds are dry, without reverb. If you hear nothing, check the mute switch.</p>
+  <p id="trouble" role="alert" hidden></p>
+</header>
+<main>
+  <div id="list"></div>
+  <section>
+    <h2>Send the ratings</h2>
+    <p>Copy them and paste them into the chat with Claude.</p>
+    <button id="copy" type="button">Copy ratings</button>
+    <p id="said" role="status"></p>
+    <label id="text-label" for="text" hidden>Your ratings as text</label>
+    <textarea id="text" readonly hidden></textarea>
+  </section>
+</main>
+<footer></footer>
+<script id="content" type="application/json">{{CONTENT}}</script>
+<script>
+{
+const content = JSON.parse(document.getElementById('content').textContent);
+const KEY = 'perkkari ratings, ' + content.phase;
+const $ = id => document.getElementById(id);
+let state = { marks: {}, notes: {} };
+
+const marks = (id, legend) => `<fieldset><legend>${legend}</legend><div class="marks">` +
+  [1, 2, 3, 4, 5].map(n => `<button type="button" id="${id}-${n}" data-mark="${id}" data-value="${n}" aria-pressed="false">${n}</button>`).join('') + '</div>';
+
+$('list').innerHTML = content.instruments.map((instrument, i) => `<section aria-labelledby="h${i}">
+  <h2 id="h${i}">${instrument.name}</h2><p>${instrument.listen}</p>
+  <ul class="clips">` + instrument.clips.map((clip, c) => `<li class="clip" id="clip-${i}-${c}">
+    <button class="play" type="button" data-play="${i}-${c}" aria-label="Play ${clip.name}">
+      <svg class="go" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+      <svg class="stop" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z"/></svg></button>
+    <div><div class="name">${clip.name}</div>
+      <div class="wave" aria-hidden="true">${clip.outline.map(h => `<i style="height:${Math.max(4, h)}%"></i>`).join('')}</div></div>
+    ${marks(`${instrument.id}/${clip.id}`, `Rating for ${clip.name}`)}</fieldset></li>`).join('') + `</ul>
+  <div class="total"><div>${marks(instrument.id, `${instrument.name} as a whole`)}
+      <div class="ends"><span>1 is unusable</span><span>5 is ready for a song</span></div></fieldset></div>
+    <div><label for="note-${i}">What would you change?</label><textarea id="note-${i}" data-note="${instrument.id}"></textarea></div></div>
+</section>`).join('');
+
+// ---- Ratings ----
+function draw() {
+  for (const button of document.querySelectorAll('[data-mark]'))
+    button.setAttribute('aria-pressed', state.marks[button.dataset.mark] === +button.dataset.value);
+  for (const field of document.querySelectorAll('[data-note]'))
+    if (field.value !== (state.notes[field.dataset.note] || '')) field.value = state.notes[field.dataset.note] || '';
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+function asText() {
+  const lines = ['Perkkari ratings, ' + content.phase];
+  for (const instrument of content.instruments) {
+    lines.push('', `${instrument.name}: ${state.marks[instrument.id] || 'not rated'}`);
+    for (const clip of instrument.clips) {
+      const mark = state.marks[`${instrument.id}/${clip.id}`];
+      if (mark) lines.push(`  ${clip.name}: ${mark}`);
+    }
+    const note = (state.notes[instrument.id] || '').trim();
+    if (note) lines.push('  Note: ' + note);
+  }
+  return lines.join('\n');
+}
+
+// ---- Sound ----
+const player = new Audio();
+const files = {};
+let playing = null, frame = 0;
+function address(id) {
+  if (!files[id]) {
+    const [i, c] = id.split('-');
+    const bytes = Uint8Array.from(atob(content.instruments[i].clips[c].wav), x => x.charCodeAt(0));
+    files[id] = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+  }
+  return files[id];
+}
+function show(share) {
+  if (playing) $('clip-' + playing).querySelectorAll('.wave i').forEach((bar, n, all) => bar.classList.toggle('past', n < share * all.length));
+}
+function label(id, on) {
+  const button = document.querySelector(`[data-play="${id}"]`), [i, c] = id.split('-');
+  button.setAttribute('aria-label', (on ? 'Stop ' : 'Play ') + content.instruments[i].clips[c].name);
+  $('clip-' + id).classList.toggle('on', on);
+}
+function stop() {
+  cancelAnimationFrame(frame);
+  player.pause();
+  if (!playing) return;
+  show(0);
+  label(playing, false);
+  playing = null;
+}
+function follow() {
+  show(player.duration ? player.currentTime / player.duration : 0);
+  frame = requestAnimationFrame(follow);
+}
+async function play(id) {
+  stop();
+  playing = id;
+  label(id, true);
+  $('trouble').hidden = true;
+  try {
+    player.src = address(id);
+    await player.play();
+    if (playing === id) { cancelAnimationFrame(frame); follow(); }
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    stop();
+    $('trouble').textContent = 'This app does not play the sound. Open the page in Safari or Chrome.';
+    $('trouble').hidden = false;
+  }
+}
+player.addEventListener('ended', stop);
+
+// ---- Taps ----
+document.addEventListener('click', async event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.play) return button.dataset.play === playing ? stop() : play(button.dataset.play);
+  if (button.dataset.mark) {
+    const { mark, value } = button.dataset;
+    if (state.marks[mark] === +value) delete state.marks[mark]; else state.marks[mark] = +value;
+    save();
+    return draw();
+  }
+  if (button.id === 'copy') {
+    const missing = content.instruments.filter(i => !state.marks[i.id]).map(i => i.name);
+    const left = missing.length ? ' Not rated yet: ' + missing.join(', ') + '.' : '';
+    $('text').value = asText();
+    try {
+      await navigator.clipboard.writeText(asText());
+      $('said').textContent = 'Copied.' + left;
+    } catch {
+      $('said').textContent = 'Copying did not work here. Select the text below and copy it.' + left;
+      $('text').hidden = $('text-label').hidden = false;
+      $('text').focus();
+      $('text').select();
+    }
+  }
+});
+document.addEventListener('input', event => {
+  if (event.target.dataset.note) { state.notes[event.target.dataset.note] = event.target.value; save(); }
+});
+
+// ---- Start ----
+const hot = window.claude?.hot;
+function start(kept) {
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  const from = kept?.marks && kept.phase === content.phase ? kept : stored;
+  if (from) state = { marks: from.marks || {}, notes: from.notes || {} };
+  draw();
+}
+hot?.snapshot?.(() => ({ phase: content.phase, ...state }));
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>

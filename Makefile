@@ -1,12 +1,14 @@
 # The commands of CLAUDE.md. `build` and `validate` need a Mac with Apple silicon.
 .PHONY: build test validate listen pkg
 
+PYTHON ?= python3
+CONFIGURE := cmake -B build -DCMAKE_BUILD_TYPE=Release -DPython3_EXECUTABLE="$(shell command -v $(PYTHON))"
 JOBS := $(shell getconf _NPROCESSORS_ONLN)
 AU   := build/Perkkari_artefacts/Release/AU/Perkkari.component
 HOME_AU := $(HOME)/Library/Audio/Plug-Ins/Components/Perkkari.component
 
 build:
-	cmake -B build -DCMAKE_BUILD_TYPE=Release
+	$(CONFIGURE)
 	cmake --build build -j$(JOBS)
 ifeq ($(shell uname),Darwin)
 	mkdir -p "$(dir $(HOME_AU))"
@@ -21,7 +23,9 @@ validate:
 	tools/validate.sh
 
 listen:
-	@echo "There is nothing to rate yet. Phase 1 adds the sounds and the listening page." && exit 1
+	$(CONFIGURE)
+	cmake --build build --target PerkkariRender -j$(JOBS)
+	$(PYTHON) tools/listen/build_page.py --render build/perkkari-render --out listening/phase-1.html
 
 pkg:
 	installer/build_pkg.sh "$(AU)" dist

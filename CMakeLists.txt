@@ -29,6 +29,31 @@ juce_add_binary_data(PerkkariResources SOURCES
 )
 set_target_properties(PerkkariResources PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
+include(FetchContent)
+
+# ---- Sound engine ----
+# Plain C++ that knows nothing about JUCE.
+FetchContent_Declare(json
+  URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+  URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(json)
+add_library(PerkkariDsp STATIC
+  src/dsp/Drums.cpp
+  src/dsp/Filters.cpp
+  src/dsp/Recipes.cpp
+  src/dsp/Shaken.cpp
+)
+target_include_directories(PerkkariDsp PUBLIC src)
+target_link_libraries(PerkkariDsp PRIVATE nlohmann_json::nlohmann_json)
+target_compile_options(PerkkariDsp PRIVATE -O3 -Wall -Wextra -Wshadow -Wconversion)
+set_target_properties(PerkkariDsp PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
+
+add_executable(PerkkariRender tools/render/main.cpp)
+set_target_properties(PerkkariRender PROPERTIES OUTPUT_NAME perkkari-render)
+target_link_libraries(PerkkariRender PRIVATE PerkkariDsp)
+
 # ---- Plugin ----
 # On Linux this builds only the shared code, which is enough for the unit tests.
 # Never change the two codes: saved Logic projects find the plugin by them.
@@ -80,7 +105,6 @@ endif()
 option(PERKKARI_BUILD_TESTS "Build the tests" ON)
 if(PERKKARI_BUILD_TESTS)
   enable_testing()
-  include(FetchContent)
   FetchContent_Declare(Catch2
     GIT_REPOSITORY https://github.com/catchorg/Catch2.git
     GIT_TAG 08092139210881f01a34e60c5f2fd6afa0ea4024   # v3.16.1
@@ -96,6 +120,17 @@ if(PERKKARI_BUILD_TESTS)
   target_include_directories(PerkkariTests PRIVATE $<TARGET_PROPERTY:Perkkari,INCLUDE_DIRECTORIES>)
   target_compile_definitions(PerkkariTests PRIVATE $<TARGET_PROPERTY:Perkkari,COMPILE_DEFINITIONS>)
   catch_discover_tests(PerkkariTests)
+
+  add_executable(PerkkariSoundTests tests/SoundTests.cpp)
+  set_target_properties(PerkkariSoundTests PROPERTIES OUTPUT_NAME perkkari-sound-tests)
+  target_compile_definitions(PerkkariSoundTests PRIVATE PERKKARI_CONTENT="${CMAKE_CURRENT_SOURCE_DIR}/content")
+  target_link_libraries(PerkkariSoundTests PRIVATE PerkkariDsp Catch2::Catch2WithMain)
+  catch_discover_tests(PerkkariSoundTests)
+
+  # Needs NumPy: python3 -m pip install numpy
+  add_test(NAME "Sounds match the recipe tables"
+    COMMAND Python3::Interpreter tools/measure/measure.py --render $<TARGET_FILE:PerkkariRender>
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 
   add_test(NAME "Pattern and preset library"
     COMMAND Python3::Interpreter tools/lint/check_library.py

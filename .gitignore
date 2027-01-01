@@ -1,5 +1,6 @@
 /build/
 /dist/
 /references/
+/listening/
 .DS_Store
 __pycache__/

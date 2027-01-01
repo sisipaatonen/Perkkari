@@ -1,0 +1,48 @@
+{
+  "phase": "Phase 1, round 1",
+  "tempo": 104,
+  "instruments": [
+    {
+      "id": "conga.pair",
+      "name": "Congas",
+      "listen": "Does it sound like a hand on a skin, or like a toy or a synth? Is the slap sharp enough, and does the bass stroke have a body?",
+      "clips": [
+        {"id": "tumbao", "name": "Tumbao pattern", "pattern": "hands.tumbao2", "bars": 4},
+        {"id": "sixteen", "name": "Sixteen equal hits", "repeat": "O", "count": 16},
+        {"id": "ramp", "name": "Soft to loud", "ramp": "O"},
+        {"id": "open-high", "name": "Open tone, high drum", "single": "O"},
+        {"id": "open-low", "name": "Open tone, low drum", "single": "L"},
+        {"id": "slap", "name": "Slap", "single": "S"},
+        {"id": "bass", "name": "Bass", "single": "B"},
+        {"id": "muffled", "name": "Muffled", "single": "M"},
+        {"id": "heel-toe", "name": "Heel and toe", "line": "hthththt", "levels": "54545454"}
+      ]
+    },
+    {
+      "id": "shaker.egg",
+      "name": "Egg shaker",
+      "listen": "Do you hear beads in a shell, or plain hiss? Do the strokes swing into the beat and land on it?",
+      "clips": [
+        {"id": "sixteenths", "name": "Sixteenths pattern", "pattern": "pulse.sixteenths", "bars": 4},
+        {"id": "eighths", "name": "Eighths pattern", "pattern": "pulse.eighths", "bars": 4},
+        {"id": "sixteen", "name": "Sixteen equal hits", "repeat": "F", "count": 16},
+        {"id": "forward", "name": "Forward stroke", "single": "F"},
+        {"id": "back", "name": "Back stroke", "single": "b"}
+      ]
+    },
+    {
+      "id": "tamb.bright",
+      "name": "Bright steel tambourine",
+      "listen": "Do the jingles sound like steel, or like a bell or white noise? Is the ring too long or too short for a pop chorus?",
+      "clips": [
+        {"id": "twofour", "name": "Two and four", "pattern": "back.twofour", "bars": 4},
+        {"id": "soul", "name": "Sixteenths with palm", "pattern": "back.soul16", "bars": 4},
+        {"id": "sixteen", "name": "Sixteen equal hits", "repeat": "F", "count": 16},
+        {"id": "forward", "name": "Forward stroke", "single": "F"},
+        {"id": "palm", "name": "Palm hit", "single": "H"},
+        {"id": "light", "name": "Light hit", "single": "x"},
+        {"id": "roll", "name": "Roll", "single": "R", "length": 1.15}
+      ]
+    }
+  ]
+}

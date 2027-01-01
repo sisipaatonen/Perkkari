@@ -1,0 +1,300 @@
+{
+  "about": "The recipe tables of PLAN.md. Hz for pitches, ms for contact, swing, tail and noise, s for decays. \"measured\" is what the prototype gave, and what tools/measure compares with.",
+  "skin": {"modes": [[0, 1.0], [1, 1.593], [2, 2.136], [0, 2.295], [3, 2.653], [1, 2.917], [4, 3.155], [2, 3.5], [0, 3.598], [5, 3.652], [3, 4.06], [1, 4.23]]},
+  "instruments": {
+    "conga.pair": {
+      "name": "Congas",
+      "model": "drum",
+      "pitches": [262, 196],
+      "strokes": [
+        {"letter": "O", "name": "Open tone, high drum", "drum": 0, "position": 0.78, "contact": 1.4, "decay": [0.42, 0.13], "noise": 0.08, "noiseBand": [1500, 6000], "noiseDecay": 8, "measured": {"pitch": 262, "decay": 362, "centroid": 450}},
+        {"letter": "L", "name": "Open tone, low drum", "drum": 1, "position": 0.78, "contact": 1.6, "decay": [0.5, 0.15], "noise": 0.08, "noiseBand": [1200, 5000], "noiseDecay": 8, "measured": {"pitch": 196, "decay": 423, "centroid": 370}},
+        {"letter": "S", "name": "Slap", "drum": 0, "position": 0.92, "contact": 0.35, "decay": [0.1, 0.11], "lowest": 0.25, "tilt": 0, "noise": 0.55, "noiseBand": [1500, 6500], "noiseDecay": 22, "measured": {"decay": 114, "centroid": 1490}},
+        {"letter": "B", "name": "Bass", "drum": 0, "position": 0.05, "contact": 4.0, "decay": [0.1, 0.05], "lowest": 0.35, "air": {"pitch": 78, "decay": 0.28, "level": 3.0}, "measured": {"pitch": 78, "decay": 284, "centroid": 70}},
+        {"letter": "M", "name": "Muffled", "drum": 0, "position": 0.72, "contact": 1.8, "decay": [0.1, 0.04], "noise": 0.1, "noiseBand": [1000, 4000], "noiseDecay": 10, "measured": {"pitch": 262, "decay": 93, "centroid": 320}},
+        {"letter": "h", "name": "Heel", "drum": 0, "position": 0.5, "contact": 2.2, "decay": [0.05, 0.03], "lowest": 0.5, "noise": 0.35, "noiseBand": [600, 3000], "noiseDecay": 14, "measured": {"pitch": 262, "decay": 56, "centroid": 340}},
+        {"letter": "t", "name": "Toe", "drum": 0, "position": 0.5, "contact": 2.2, "decay": [0.05, 0.03], "lowest": 0.5, "noise": 0.35, "noiseBand": [600, 3000], "noiseDecay": 14, "measured": {"pitch": 262, "decay": 56, "centroid": 340}}
+      ]
+    },
+    "bongo.pair": {
+      "name": "Bongos",
+      "model": "drum",
+      "pitches": [430, 315],
+      "strokes": [
+        {"letter": "H", "name": "Open tone, high drum", "drum": 0, "position": 0.8, "contact": 0.8, "decay": [0.24, 0.08], "noise": 0.12, "noiseBand": [2500, 9000], "noiseDecay": 7, "measured": {"pitch": 430, "decay": 208, "centroid": 810}},
+        {"letter": "L", "name": "Open tone, low drum", "drum": 1, "position": 0.8, "contact": 1.0, "decay": [0.3, 0.1], "noise": 0.1, "noiseBand": [2000, 8000], "noiseDecay": 8, "measured": {"pitch": 315, "decay": 254, "centroid": 620}},
+        {"letter": "f", "name": "Finger", "drum": 0, "position": 0.9, "contact": 0.7, "decay": [0.07, 0.04], "lowest": 0.4, "noise": 0.3, "noiseBand": [2500, 9000], "noiseDecay": 9, "measured": {"decay": 61, "centroid": 1130}},
+        {"letter": "t", "name": "Thumb", "drum": 0, "position": 0.9, "contact": 0.7, "decay": [0.07, 0.04], "lowest": 0.4, "noise": 0.3, "noiseBand": [2500, 9000], "noiseDecay": 9, "measured": {"decay": 61, "centroid": 1130}}
+      ]
+    },
+    "timbale.pair": {
+      "name": "Timbales",
+      "model": "timbale",
+      "pitches": [300, 225],
+      "shell": [[1180, 0.1, 1], [1730, 0.09, 0.8], [2640, 0.08, 0.9], [3470, 0.07, 0.6], [4420, 0.06, 0.5], [5900, 0.05, 0.35]],
+      "strokes": [
+        {"letter": "H", "name": "High head", "drum": 0, "position": 0.8, "contact": 0.5, "decay": [0.55, 0.18], "shell": 0.25, "noise": 0.12, "noiseBand": [3000, 10000], "noiseDecay": 6, "measured": {"pitch": 478, "decay": 428, "centroid": 750}},
+        {"letter": "L", "name": "Low head", "drum": 1, "position": 0.8, "contact": 0.5, "decay": [0.55, 0.18], "shell": 0.25, "noise": 0.12, "noiseBand": [3000, 10000], "noiseDecay": 6, "measured": {}},
+        {"letter": "K", "name": "Shell", "contact": 0.18, "shell": 1, "measured": {"decay": 93, "centroid": 1844}},
+        {"letter": "R", "name": "Rimshot", "drum": 0, "position": 0.95, "contact": 0.3, "decay": [0.4, 0.16], "lowest": 0.6, "shell": 0.9, "shellDecay": 0.22, "measured": {"decay": 249, "centroid": 1590}}
+      ]
+    },
+    "cajon.box": {
+      "name": "Cajón",
+      "model": "box",
+      "strokes": [
+        {"letter": "B", "name": "Bass", "contact": 3.5, "modes": [[86, 0.26, 3], [185, 0.1, 0.9], [272, 0.08, 0.5], [408, 0.06, 0.3], [560, 0.05, 0.2]], "measured": {"pitch": 86, "decay": 261, "centroid": 82}},
+        {"letter": "S", "name": "Slap", "contact": 0.5, "modes": [[185, 0.09, 0.5], [272, 0.08, 0.6], [408, 0.07, 0.8], [560, 0.06, 0.9], [735, 0.055, 0.9], [990, 0.05, 0.8], [1310, 0.045, 0.7], [1750, 0.04, 0.5]], "noise": 0.45, "noiseBand": [2500, 9000], "noiseDecay": 70, "measured": {"decay": 74, "centroid": 1403}},
+        {"letter": "g", "name": "Ghost tap", "like": "S", "measured": {}}
+      ]
+    },
+    "claves.wood": {
+      "name": "Claves",
+      "model": "struck",
+      "strokes": [
+        {"letter": "X", "name": "Hit", "contact": 0.18, "modes": [[2450, 0.085, 1], [6750, 0.03, 0.25]], "measured": {"pitch": 2450, "decay": 85}}
+      ]
+    },
+    "block.pair": {
+      "name": "Wood blocks",
+      "model": "struck",
+      "strokes": [
+        {"letter": "H", "name": "High", "contact": 0.35, "modes": [[980, 0.075, 1], [1690, 0.05, 0.45], [2710, 0.03, 0.2]], "measured": {"pitch": 980, "decay": 74}},
+        {"letter": "L", "name": "Low", "contact": 0.45, "modes": [[720, 0.09, 1], [1260, 0.06, 0.45], [2050, 0.035, 0.2]], "measured": {"pitch": 720, "decay": 90}}
+      ]
+    },
+    "bell.large": {
+      "name": "Large cowbell",
+      "model": "struck",
+      "strokes": [
+        {"letter": "X", "name": "Open", "contact": 0.3, "modes": [[562, 0.38, 0.7], [845, 0.42, 1], [1262, 0.24, 0.6], [1835, 0.18, 0.5], [2480, 0.14, 0.4], [3390, 0.1, 0.3], [4620, 0.08, 0.2]], "measured": {"pitch": 845, "decay": 403}},
+        {"letter": "x", "name": "Muted", "contact": 0.35, "modes": [[562, 0.1, 0.7], [845, 0.11, 1], [1262, 0.08, 0.6], [1835, 0.07, 0.5], [2480, 0.06, 0.4], [3390, 0.05, 0.3], [4620, 0.04, 0.2]], "measured": {"pitch": 845, "decay": 105}}
+      ]
+    },
+    "bell.small": {
+      "name": "Small cowbell",
+      "model": "struck",
+      "strokes": [
+        {"letter": "X", "name": "Open", "contact": 0.3, "modes": [[758.7, 0.38, 0.7], [1140.8, 0.42, 1], [1703.7, 0.24, 0.6], [2477.2, 0.18, 0.5], [3348.0, 0.14, 0.4], [4576.5, 0.1, 0.3], [6237.0, 0.08, 0.2]], "measured": {"pitch": 1140.8, "decay": null}},
+        {"letter": "x", "name": "Muted", "contact": 0.35, "modes": [[758.7, 0.1, 0.7], [1140.8, 0.11, 1], [1703.7, 0.08, 0.6], [2477.2, 0.07, 0.5], [3348.0, 0.06, 0.4], [4576.5, 0.05, 0.3], [6237.0, 0.04, 0.2]], "measured": {"pitch": 1140.8, "decay": null}}
+      ]
+    },
+    "agogo.pair": {
+      "name": "Agogô",
+      "model": "struck",
+      "strokes": [
+        {"letter": "H", "name": "High", "contact": 0.25, "modes": [[1090, 0.36, 1], [1740, 0.3, 0.5], [2890, 0.18, 0.35], [4180, 0.12, 0.2]], "measured": {"pitch": 1090, "decay": 354}},
+        {"letter": "L", "name": "Low", "contact": 0.3, "modes": [[815, 0.4, 1], [1310, 0.33, 0.5], [2180, 0.2, 0.35], [3150, 0.14, 0.2]], "measured": {"pitch": 815, "decay": 392}}
+      ]
+    },
+    "shaker.egg": {
+      "name": "Egg shaker",
+      "model": "shaken",
+      "beads": 60,
+      "grain": 0.45,
+      "resonances": [[6800, 0.72, 1], [9800, 0.78, 0.5]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 45, "tail": 90, "measured": {"rise": 23, "centroid": 8770}},
+        {"letter": "b", "name": "Back", "swing": 54.0, "tail": 72.0, "sheen": 2}
+      ]
+    },
+    "shaker.tube": {
+      "name": "Tube shaker",
+      "model": "shaken",
+      "beads": 45,
+      "grain": 0.5,
+      "resonances": [[4900, 0.8, 1], [8300, 0.72, 0.6]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 50, "tail": 110, "measured": {"rise": 28, "centroid": 7510}},
+        {"letter": "b", "name": "Back", "swing": 60.0, "tail": 88.0, "sheen": 2}
+      ]
+    },
+    "shaker.maraca": {
+      "name": "Maraca",
+      "model": "shaken",
+      "beads": 25,
+      "grain": 0.45,
+      "resonances": [[3200, 0.96, 1]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 35, "tail": 80, "measured": {"rise": 8, "centroid": 3360}},
+        {"letter": "b", "name": "Back", "swing": 42.0, "tail": 64.0, "sheen": 2}
+      ]
+    },
+    "shaker.cabasa": {
+      "name": "Cabasa",
+      "model": "shaken",
+      "beads": 300,
+      "grain": 0.55,
+      "resonances": [[3000, 0.7, 1], [7200, 0.6, 0.5]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 30, "tail": 60, "measured": {"rise": 17, "centroid": 7560}},
+        {"letter": "b", "name": "Back", "swing": 36.0, "tail": 48.0, "sheen": 2}
+      ]
+    },
+    "shaker.caxixi": {
+      "name": "Caxixi",
+      "model": "shaken",
+      "beads": 40,
+      "grain": 0.5,
+      "resonances": [[4100, 0.9, 1], [6900, 0.8, 0.5]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 40, "tail": 100, "measured": {"rise": 28, "centroid": 6430}},
+        {"letter": "b", "name": "Back", "swing": 48.0, "tail": 80.0, "sheen": 2}
+      ]
+    },
+    "shaker.shekere": {
+      "name": "Shekere",
+      "model": "shaken",
+      "beads": 64,
+      "grain": 0.55,
+      "resonances": [[5500, 0.6, 1], [620, 0.97, 0.35]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 45, "tail": 130, "measured": {"rise": 40, "centroid": 7870}},
+        {"letter": "b", "name": "Back", "swing": 54.0, "tail": 104.0, "sheen": 2}
+      ]
+    },
+    "tamb.bright": {
+      "name": "Bright steel tambourine",
+      "model": "shaken",
+      "beads": 32,
+      "jingles": 16,
+      "modes": [[5600, 0.12, 0.8], [8100, 0.1, 1], [10400, 0.07, 0.7], [13200, 0.05, 0.4]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 20, "tail": 220, "measured": {"decay": 210, "centroid": 8060}},
+        {"letter": "b", "name": "Back", "swing": 24, "tail": 176.0, "sheen": 2},
+        {"letter": "H", "name": "Palm hit", "swing": 5, "tail": 220, "thump": 0.15},
+        {"letter": "X", "name": "Hit", "swing": 5, "tail": 220, "thump": 0.15},
+        {"letter": "x", "name": "Light hit", "swing": 5, "tail": 220},
+        {"letter": "R", "name": "Roll", "swing": 20, "tail": 220, "rollRate": 24}
+      ]
+    },
+    "tamb.brass": {
+      "name": "Warm brass tambourine",
+      "model": "shaken",
+      "beads": 32,
+      "jingles": 12,
+      "modes": [[3900, 0.16, 0.8], [5700, 0.13, 1], [7600, 0.09, 0.6], [9900, 0.06, 0.3]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 20, "tail": 260, "measured": {"decay": 294, "centroid": 5670}},
+        {"letter": "b", "name": "Back", "swing": 24, "tail": 208.0, "sheen": 2},
+        {"letter": "H", "name": "Palm hit", "swing": 5, "tail": 260, "thump": 0.15},
+        {"letter": "X", "name": "Hit", "swing": 5, "tail": 260, "thump": 0.15},
+        {"letter": "x", "name": "Light hit", "swing": 5, "tail": 260},
+        {"letter": "R", "name": "Roll", "swing": 20, "tail": 260, "rollRate": 24}
+      ]
+    },
+    "tamb.dry": {
+      "name": "Dry vintage tambourine",
+      "model": "shaken",
+      "beads": 24,
+      "jingles": 10,
+      "modes": [[3100, 0.05, 0.9], [4700, 0.045, 1], [6900, 0.03, 0.5]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 20, "tail": 140, "measured": {"decay": 133, "centroid": 4380}},
+        {"letter": "b", "name": "Back", "swing": 24, "tail": 112.0, "sheen": 2},
+        {"letter": "H", "name": "Palm hit", "swing": 5, "tail": 140, "thump": 0.15},
+        {"letter": "X", "name": "Hit", "swing": 5, "tail": 140, "thump": 0.15},
+        {"letter": "x", "name": "Light hit", "swing": 5, "tail": 140},
+        {"letter": "R", "name": "Roll", "swing": 20, "tail": 140, "rollRate": 24}
+      ]
+    },
+    "tamb.half": {
+      "name": "Half-moon tambourine",
+      "model": "shaken",
+      "beads": 20,
+      "jingles": 8,
+      "modes": [[6400, 0.08, 0.8], [9100, 0.06, 1], [11800, 0.04, 0.6]],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 20, "tail": 150, "measured": {"decay": 156, "centroid": 8890}},
+        {"letter": "b", "name": "Back", "swing": 24, "tail": 120.0, "sheen": 2},
+        {"letter": "H", "name": "Palm hit", "swing": 5, "tail": 150, "thump": 0.15},
+        {"letter": "X", "name": "Hit", "swing": 5, "tail": 150, "thump": 0.15},
+        {"letter": "x", "name": "Light hit", "swing": 5, "tail": 150},
+        {"letter": "R", "name": "Roll", "swing": 20, "tail": 150, "rollRate": 24}
+      ]
+    },
+    "tamb.headed": {
+      "name": "Headed tambourine",
+      "model": "shaken",
+      "beads": 32,
+      "jingles": 10,
+      "modes": [[3900, 0.16, 0.8], [5700, 0.13, 1], [7600, 0.09, 0.6], [9900, 0.06, 0.3]],
+      "skin": [420, 0.12],
+      "strokes": [
+        {"letter": "F", "name": "Forward", "swing": 20, "tail": 200, "measured": {}},
+        {"letter": "b", "name": "Back", "swing": 24, "tail": 160.0, "sheen": 2},
+        {"letter": "H", "name": "Palm hit", "swing": 5, "tail": 200, "thump": 0.15},
+        {"letter": "X", "name": "Hit", "swing": 5, "tail": 200, "thump": 0.15},
+        {"letter": "x", "name": "Light hit", "swing": 5, "tail": 200},
+        {"letter": "R", "name": "Roll", "swing": 20, "tail": 200, "rollRate": 24}
+      ]
+    },
+    "guiro.gourd": {
+      "name": "Guiro",
+      "model": "scrape",
+      "resonances": [[2500, 0.97, 1], [4000, 0.97, 1]],
+      "contact": 0.25,
+      "strokes": [
+        {"letter": "G", "name": "Long scrape", "length": 300, "ridges": [70, 150]},
+        {"letter": "g", "name": "Short scrape", "length": 90, "ridges": [130, 190]}
+      ]
+    },
+    "clap.small": {
+      "name": "Small clap",
+      "model": "burst",
+      "strokes": [
+        {"letter": "X", "name": "Hit", "hands": 2, "spread": 8, "noiseBand": [900, 3200], "noiseDecay": 45, "measured": {}}
+      ]
+    },
+    "clap.group": {
+      "name": "Group clap",
+      "model": "burst",
+      "strokes": [
+        {"letter": "X", "name": "Hit", "hands": 8, "spread": 26, "noiseBand": [800, 3600], "noiseDecay": 60, "measured": {}}
+      ]
+    },
+    "snap.finger": {
+      "name": "Finger snap",
+      "model": "burst",
+      "strokes": [
+        {"letter": "X", "name": "Hit", "hands": 1, "spread": 0, "noiseBand": [1900, 4200], "noiseDecay": 38, "modes": [[2350, 0.03, 0.3]], "measured": {}}
+      ]
+    },
+    "shaker.machine": {
+      "name": "Machine shaker",
+      "model": "machine",
+      "strokes": [
+        {"letter": "F", "name": "Hit", "noiseAbove": 5000, "attack": 12, "decay": 0.06}
+      ]
+    },
+    "conga.machine": {
+      "name": "Machine congas",
+      "model": "machine",
+      "strokes": [
+        {"letter": "O", "name": "High", "sine": 370, "fall": [0.12, 20], "decay": 0.18},
+        {"letter": "L", "name": "Low", "sine": 250, "fall": [0.12, 20], "decay": 0.18}
+      ]
+    },
+    "clap.machine": {
+      "name": "Machine clap",
+      "model": "machine",
+      "strokes": [
+        {"letter": "X", "name": "Hit", "bursts": 3, "gap": 10, "noiseAround": 1000, "decay": 0.12}
+      ]
+    },
+    "claves.machine": {
+      "name": "Machine claves",
+      "model": "machine",
+      "strokes": [
+        {"letter": "X", "name": "Hit", "sine": 2500, "decay": 0.04}
+      ]
+    },
+    "bell.machine": {
+      "name": "Machine cowbell",
+      "model": "machine",
+      "strokes": [
+        {"letter": "X", "name": "Hit", "squares": [540, 800], "bandPass": 2600, "decay": 0.25}
+      ]
+    }
+  }
+}
